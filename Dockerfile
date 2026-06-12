@@ -38,7 +38,8 @@ RUN xx-go build -trimpath -a -o source-watcher cmd/main.go
 FROM alpine:3.23
 
 ARG TARGETPLATFORM
-RUN apk --no-cache add ca-certificates \
+RUN apk --no-cache upgrade openssl \
+  && apk --no-cache add ca-certificates \
   && update-ca-certificates
 
 COPY --from=builder /workspace/source-watcher /usr/local/bin/
